@@ -46,7 +46,7 @@ config/
 The final `config.json` is `base.json` merged with the selected profile. Changes take effect the next time the command runs on each machine.
 
 - **Add a pool:** create `config/pools/<name>.json` and commit. It shows up in the menu automatically.
-- **Change pool or wallet:** edit the profile file. `{{WORKER}}` is replaced with the hostname in uppercase; keep the separator the pool expects (`wallet.{{WORKER}}`, `wallet/{{WORKER}}`, ...).
+- **Change pool or wallet:** edit the profile file. `{{WORKER}}` is replaced with the hostname in uppercase in the pool's `user` and `pass` fields. Put it where the pool expects the worker name: in `user` with the pool's separator (`wallet.{{WORKER}}`, `wallet/{{WORKER}}`, ...), or alone in `pass` (SupportXMR).
 - **Failover:** a profile can list several pools; XMRig uses them in order.
 - **Common settings:** edit `base.json`. `donate-level` is the percentage donated to the XMRig developers (minimum 1).
 - Available options: <https://xmrig.com/docs/miner/config>

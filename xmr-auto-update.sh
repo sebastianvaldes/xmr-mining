@@ -74,11 +74,13 @@ curl -fsSL -o "$TMP/profile.json" "$REPO_RAW/config/pools/$target.json?t=$ts" \
   || die "config/auto points to '$target', but config/pools/$target.json could not be downloaded"
 jq -e '.pools | type == "array" and length > 0' "$TMP/profile.json" >/dev/null 2>&1 \
   || die "config/pools/$target.json is not valid JSON or has no \"pools\" list"
-jq -s --arg w "$WORKER" '(.[0] * .[1]) | (.pools[].user) |= gsub("\\{\\{WORKER\\}\\}"; $w)' \
+jq -s --arg w "$WORKER" '(.[0] * .[1])
+  | .pools[] |= with_entries(if (.key == "user" or .key == "pass") and (.value | type) == "string"
+                             then .value |= gsub("\\{\\{WORKER\\}\\}"; $w) else . end)' \
   "$TMP/base.json" "$TMP/profile.json" >"$TMP/config.json" 2>/dev/null \
   || die "config/base.json is not valid JSON"
-if jq -e '[.pools[].user] | any(test("\\{\\{|^\\s*$"))' "$TMP/config.json" >/dev/null; then
-  die "config/pools/$target.json has an empty pool user or unreplaced variables"
+if jq -e 'any(.pools[]; (.user // "" | test("\\{\\{|^\\s*$")) or (.pass // "" | tostring | test("\\{\\{")))' "$TMP/config.json" >/dev/null; then
+  die "config/pools/$target.json has an empty pool user or unreplaced variables in user/pass"
 fi
 config_changed=1
 cmp -s "$TMP/config.json" "$INSTALL_DIR/config.json" 2>/dev/null && config_changed=0
